@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='600' text-anchor='middle' fill='%23d4af37'%3EW%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="Catálogo boutique de perfumes árabes, de diseñador y nicho de Wanda Essence." />
+    <title>Wanda Essence · Catálogo de perfumes</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wanda Essence" />
+    <meta property="og:title" content="Wanda Essence" />
+    <meta property="og:description" content="Perfumes árabes, de diseñador y nicho al mejor precio en Wanda" />
+    <script>
+      tailwind = {
+        config: {
+          theme: {
+            extend: {
+              colors: {
+                ink: '#0b0b0b',
+                card: '#161616',
+                gold: '#d4af37',
+                whatsapp: '#25D366'
+              },
+              fontFamily: {
+                display: ['Cormorant Garamond', 'serif'],
+                sans: ['Manrope', 'sans-serif']
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="top-banner">
+      <span class="top-banner__dot" aria-hidden="true"></span>
+      <span>Vista previa interactiva - Catálogo Web Wanda Essence</span>
+    </div>
+
+    <header class="site-header">
+      <nav class="container-shell nav-shell" aria-label="Navegación principal">
+        <a class="wordmark" href="#inicio" aria-label="Wanda Essence, volver al inicio">
+          <span class="wordmark__monogram">W</span>
+          <span class="wordmark__text">Wanda Essence</span>
+        </a>
+        <a class="instagram-link" href="https://www.instagram.com/wanda_essence26/" target="_blank" rel="noreferrer" aria-label="Abrir Instagram de Wanda Essence">
+          <span class="instagram-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span>Instagram</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="container-shell hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <figure class="hero-video">
+            <video class="hero-video__media" src="wanda_essence_promo_final.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Video promocional de Wanda Essence"></video>
+          </figure>
+          <p class="eyebrow"><span></span> Perfumería de autor · Wanda</p>
+          <h1 id="hero-title">El lujo de <em>sentirte</em> inolvidable.</h1>
+          <p class="hero-subtitle">Perfumes árabes, de diseñador y nicho al mejor precio en Wanda</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+            <div class="hero-note"><span class="hero-note__line"></span><span>Esencias seleccionadas</span></div>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="hero-orbit__ring hero-orbit__ring--outer"></div>
+          <div class="hero-orbit__ring hero-orbit__ring--inner"></div>
+          <div class="hero-orbit__bottle">
+            <div class="hero-orbit__cap"></div>
+            <div class="hero-orbit__neck"></div>
+            <div class="hero-orbit__glass"><span>WE</span></div>
+          </div>
+          <span class="hero-orbit__label hero-orbit__label--top">EAU DE PARFUM</span>
+          <span class="hero-orbit__label hero-orbit__label--bottom">WANDA ESSENCE</span>
+        </div>
+      </section>
+
+      <section id="catalogo" class="container-shell catalog-section" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> La colección</p>
+            <h2 id="catalog-title">Encuentra tu <em>firma</em> olfativa.</h2>
+          </div>
+          <p class="catalog-intro">Una selección curada para acompañarte en cada ocasión, desde el primer spray hasta la última nota.</p>
+        </div>
+
+        <div class="catalog-toolbar" aria-label="Herramientas del catálogo">
+          <label class="search-box" for="product-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.7"/><path d="m16 16 4.2 4.2"/></svg>
+            <input id="product-search" type="search" autocomplete="off" placeholder="Buscar por nombre, marca o nota..." />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-row" id="category-filters" role="group" aria-label="Filtrar por categoría">
+            <button class="filter-chip is-active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+            <button class="filter-chip" type="button" data-category="Femeninos" aria-pressed="false">Femeninos</button>
+            <button class="filter-chip" type="button" data-category="Masculinos" aria-pressed="false">Masculinos</button>
+            <button class="filter-chip" type="button" data-category="Unisex" aria-pressed="false">Unisex</button>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <p id="catalog-count" aria-live="polite">6 esencias seleccionadas</p>
+          <p class="catalog-meta__hint"><span class="catalog-meta__spark">✦</span> Precios en pesos argentinos</p>
+        </div>
+
+        <div id="products-grid" class="products-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-state__icon">⌁</span>
+          <h3>No encontramos esa esencia</h3>
+          <p>Prueba con otra palabra, marca o nota olfativa.</p>
+          <button type="button" class="secondary-button" data-action="clear-search">Limpiar búsqueda</button>
+        </div>
+
+        <div class="store-info">
+          <p><span class="store-info__spark" aria-hidden="true">✦</span> Hacemos envíos</p>
+          <span class="store-info__divider" aria-hidden="true"></span>
+          <p><span class="store-info__spark" aria-hidden="true">✦</span> Aceptamos todos los medios de pago</p>
+        </div>
+      </section>
+
+      <section class="container-shell closing-section" aria-label="Mensaje final">
+        <div class="closing-section__mark">WE</div>
+        <p>Tu aroma, tu historia, tu esencia.</p>
+        <span>Wanda Essence</span>
+      </section>
+    </main>
+
+    <button id="cart-toggle" class="cart-toggle" type="button" aria-controls="cart-drawer" aria-expanded="false">
+      <span class="cart-toggle__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5.5 8.5h13l-.8 10.2a1.5 1.5 0 0 1-1.5 1.3H7.8a1.5 1.5 0 0 1-1.5-1.3L5.5 8.5Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/></svg>
+      </span>
+      <span class="cart-toggle__label"><strong>Tu pedido</strong><small><span id="cart-count">0</span> perfumes seleccionados</small></span>
+      <span class="cart-toggle__total" id="cart-total">$ 0</span>
+      <span class="cart-toggle__arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+      <div class="cart-backdrop" data-action="close-cart"></div>
+      <section class="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-panel__header">
+          <div>
+            <p class="eyebrow"><span></span> Resumen</p>
+            <h2 id="cart-title">Tu pedido</h2>
+          </div>
+          <button class="icon-button" type="button" data-action="close-cart" aria-label="Cerrar pedido">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div id="cart-empty" class="cart-empty">
+          <span>✦</span>
+          <p>Tu selección aparecerá aquí.</p>
+          <small>Agrega una esencia para comenzar.</small>
+        </div>
+        <div class="cart-panel__footer">
+          <div class="cart-summary-row"><span>Total estimado</span><strong id="cart-panel-total">$ 0</strong></div>
+          <div id="cart-checkout" class="cart-checkout">
+            <label class="cart-field" for="customer-name">
+              <span class="cart-field__label">Tu nombre</span>
+              <input id="customer-name" type="text" name="customer-name" autocomplete="name" placeholder="Ej.: Laura" required aria-required="true" />
+            </label>
+            <fieldset class="delivery-choice">
+              <legend>Entrega</legend>
+              <label class="delivery-option"><input type="radio" name="delivery" value="Retiro" checked /> Retiro</label>
+              <label class="delivery-option"><input type="radio" name="delivery" value="Envío" /> Envío</label>
+            </fieldset>
+          </div>
+          <button id="whatsapp-button" class="whatsapp-button" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.7 5.8L.2 23.8l6.4-1.7a11.9 11.9 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.5-8.2ZM12.2 21.5h-.1c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.1C2.1 6.4 6.6 2 12.1 2c2.7 0 5.1 1 7 2.9s2.9 4.3 2.9 7c0 5.4-4.4 9.6-9.8 9.6Zm5.3-7.2c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.4.8-1.3.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+            Enviar pedido por WhatsApp
+          </button>
+          <button id="clear-cart" class="clear-cart-button" type="button" data-action="clear-cart">Vaciar pedido</button>
+          <p class="cart-footnote">Se abrirá una conversación con Wanda Essence</p>
+        </div>
+      </section>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
