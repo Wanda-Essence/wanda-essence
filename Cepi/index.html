@@ -28,31 +28,42 @@
     <header class="site-header">
       <nav class="container-shell nav-shell" aria-label="Navegación principal">
         <a class="wordmark" href="#inicio" aria-label="Wanda Essence, volver al inicio">
-          <span class="wordmark__monogram">W</span>
+          <img class="wordmark__logo" src="assets/logo-wanda-essence.jpeg" alt="Logo de Wanda Essence" />
           <span class="wordmark__text">Wanda Essence</span>
         </a>
-        <a class="instagram-link" href="https://www.instagram.com/wanda_essence26/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Wanda Essence">
-          <span class="instagram-link__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>
-          </span>
-          <span>Instagram</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="nav-actions">
+          <a class="nav-catalog-link" href="#catalogo">Catálogo</a>
+          <a class="whatsapp-link" href="https://wa.me/5493757679649" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp a Wanda Essence">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.7 5.8L.2 23.8l6.4-1.7a11.9 11.9 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.5-8.2ZM12.2 21.5h-.1c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.1C2.1 6.4 6.6 2 12.1 2c2.7 0 5.1 1 7 2.9s2.9 4.3 2.9 7c0 5.4-4.4 9.6-9.8 9.6Zm5.3-7.2c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.4.8-1.3.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a class="instagram-link" href="https://www.instagram.com/wanda_essence26/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Wanda Essence">
+            <span class="instagram-link__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span>Instagram</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </nav>
     </header>
 
+    <section id="promo-banner" class="promo-banner" aria-label="Campaña destacada" hidden>
+      <div class="container-shell promo-banner__inner"></div>
+    </section>
+
     <main id="inicio">
       <section class="container-shell hero-section" aria-labelledby="hero-title">
+        <figure class="hero-video">
+          <video class="hero-video__media" src="wanda_essence_promo_final.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Video promocional de Wanda Essence"></video>
+        </figure>
         <div class="hero-copy">
-          <figure class="hero-video">
-            <video class="hero-video__media" src="wanda_essence_promo_final.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Video promocional de Wanda Essence"></video>
-          </figure>
           <p class="eyebrow"><span></span> Perfumería de autor · Wanda</p>
           <h1 id="hero-title">El lujo de <em>sentirte</em> inolvidable.</h1>
           <p class="hero-subtitle">Perfumes árabes, de diseñador y nicho al mejor precio en Wanda</p>
           <div class="hero-actions">
             <a class="primary-button" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
-            <div class="hero-note"><span class="hero-note__line"></span><span>Esencias seleccionadas</span></div>
+            <a class="secondary-button" href="#experiencia">Probadores y decants</a>
           </div>
         </div>
         <div class="hero-orbit" aria-hidden="true">
@@ -105,15 +116,69 @@
         </div>
 
         <div class="store-info">
+          <p><span class="store-info__spark" aria-hidden="true">✦</span> Wanda, Misiones</p>
+          <span class="store-info__divider" aria-hidden="true"></span>
           <p><span class="store-info__spark" aria-hidden="true">✦</span> Hacemos envíos</p>
           <span class="store-info__divider" aria-hidden="true"></span>
           <p><span class="store-info__spark" aria-hidden="true">✦</span> Aceptamos todos los medios de pago</p>
         </div>
       </section>
 
+      <section id="experiencia" class="container-shell experience-section" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Experiencia boutique</p>
+            <h2 id="experience-title">Viví la <em>experiencia</em> Wanda Essence.</h2>
+          </div>
+          <p class="catalog-intro">Atención personalizada para que elijas tu fragancia con tranquilidad.</p>
+        </div>
+
+        <div class="experience-grid experience-grid--intro">
+          <article class="experience-feature">
+            <figure class="experience-card">
+              <img src="assets/experiencia/media_1798297990870_c0a1290d.jpg" alt="Probadores disponibles en Wanda Essence para coordinar visita y probar aromas" loading="lazy" />
+            </figure>
+            <div class="experience-feature__body">
+              <p class="eyebrow"><span></span> Atención personalizada</p>
+              <h3>Probadores disponibles</h3>
+              <p>Coordiná tu visita para conocer y probar nuestras fragancias en persona, con asesoramiento dedicado según tu estilo y ocasión.</p>
+            </div>
+          </article>
+
+          <article class="experience-feature">
+            <figure class="experience-card">
+              <img src="assets/experiencia/media_1798298006264_4d3dcc4c.jpg" alt="¿Qué es un decant? Porción de perfume 100% original en envase portátil" loading="lazy" />
+            </figure>
+            <div class="experience-feature__body">
+              <p class="eyebrow"><span></span> 100% original</p>
+              <h3>¿Qué es un decant?</h3>
+              <p>Es una porción de perfume 100% original, extraída directamente del frasco original y colocada en un envase portátil. Te permite probar un aroma antes de elegir el frasco completo o llevarlo cómodamente de viaje.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="experience-decants" aria-label="Presentaciones de decants">
+          <div class="experience-decants__header">
+            <p class="eyebrow"><span></span> Presentaciones</p>
+            <h3>Decants disponibles por medida</h3>
+          </div>
+          <div class="experience-sizes">
+            <div class="experience-size-card">
+              <span class="experience-size-card__ml">10 ml</span>
+              <span class="experience-size-card__desc">Ideal para usar a diario o llevar de viaje</span>
+              <strong class="experience-size-card__status">$14.000</strong>
+            </div>
+          </div>
+          <div class="experience-refill">
+            <span class="store-info__spark" aria-hidden="true">✦</span>
+            <p><strong>Reposición con descuento:</strong> Llevando tu frasco original del perfume para reponer tu fragancia, accedés a un descuento especial.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="container-shell closing-section" aria-label="Mensaje final">
-        <div class="closing-section__mark">WE</div>
-        <p>Tu aroma, tu historia, tu esencia.</p>
+        <img class="closing-section__logo" src="assets/logo-wanda-essence.jpeg" alt="Wanda Essence" loading="lazy" />
+        <p>Perfumes que dejan huellas.</p>
         <span>Wanda Essence</span>
       </section>
     </main>

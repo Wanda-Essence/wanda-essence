@@ -1,7 +1,105 @@
-id,nombre,marca,categoria,descripcion,ocasion,imagen,precio_original,disponible_original,precio_decant_10ml,disponible_decant_10ml,precio_decant_20ml,disponible_decant_20ml,activo
-mayar-natural-intense,Mayar Natural Intense,Lattafa,Femeninos,"Agua de coco, melón, higo, jazmín y vainilla",Fresco / Verano,,50000,SI,,NO,,NO,SI
-sevilla,Sevilla,Al Wataniah,Femeninos,"Manzana, piña, cereza, frambuesa y vainilla",Dulce / Diario,,55000,SI,,NO,,NO,SI
-amber-oud-gold-edition,Amber Oud Gold Edition,Al Haramain,Unisex,"Melón, piña, ámbar, vainilla y almizcle",Lujo / Alta duración,,105000,SI,,NO,,NO,SI
-odyssey-bahamas,Odyssey Bahamas,Armaf,Masculinos,"Melón, manzana verde, notas marinas y cedro",Tropical / Fresco,,48000,SI,,NO,,NO,SI
-badee-al-oud-oud-for-glory,Bade'e Al Oud Oud for Glory,Lattafa,Masculinos,"Oud, azafrán, nuez moscada, pachulí y almizcle",Noche / Intenso,,46000,SI,,NO,,NO,SI
-imperial-blue,Imperial Blue,Riiffs,Masculinos,"Cítricos frescos, notas amaderadas y especias",Elegante / Todo el día,,58000,SI,,NO,,NO,SI
+id,nombre,marca,categoria,descripcion,ocasion,imagen,precio_original,disponible_original,precio_decant_10ml,disponible_decant_10ml,precio_decant_20ml,disponible_decant_20ml,activo,observaciones
+between-us-pour-femme,Between Us Pour Femme,Maison Alhambra,Femeninos,,,assets/productos/between-us-pour-femme.jpg,,SI,,NO,,NO,NO,
+bloody-hell,Bloody Hell,Bidaya Parfums,,,,assets/productos/bloody-hell.jpg,,SI,,NO,,NO,NO,Falta categoría
+afterglow-snowlight,Afterglow Snowlight,Maison Alhambra,,,,assets/productos/afterglow-snowlight.jpg,,SI,,NO,,NO,NO,Falta categoría
+bade-e-al-oud-amethyst-fusion,Bade'e Al Oud Amethyst Fusion,Lattafa,,,,assets/productos/bade-e-al-oud-amethyst-fusion.jpg,,SI,,NO,,NO,NO,Falta categoría
+alive-now,Alive Now,Maison Alhambra,,,,assets/productos/alive-now.jpg,,SI,,NO,,NO,NO,Falta categoría
+atlantis-extrait,Atlantis Extrait,French Avenue,,,,assets/productos/atlantis-extrait.jpg,,SI,,NO,,NO,NO,Falta categoría
+now-women,Now Women,Rave,Femeninos,,,assets/productos/now-women.jpg,,SI,,NO,,NO,NO,
+soiree-chic-de-asten,Soirée Chic de Asten,,,,,assets/productos/soiree-chic-de-asten.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+sabah-al-ward-delilah,Sabah Al Ward Delilah,Al Wataniah,,,,assets/productos/sabah-al-ward-delilah.jpg,,SI,,NO,,NO,NO,Falta categoría
+amazonica,Amazonica,Rayhaan,,,,assets/productos/amazonica.jpg,,SI,,NO,,NO,NO,Falta categoría
+sabah-al-ward-valentine,Sabah Al Ward Valentine,Al Wataniah,,,,assets/productos/sabah-al-ward-valentine.jpg,,SI,,NO,,NO,NO,Falta categoría
+sabah-al-ward,Sabah Al Ward,Al Wataniah,,,,assets/productos/sabah-al-ward.jpg,,SI,,NO,,NO,NO,Falta categoría
+pacific-for-him,Pacific For Him,Rayhaan,Masculinos,,,assets/productos/pacific-for-him.jpg,,SI,,NO,,NO,NO,
+kaaf,Kaaf,,,,,assets/productos/kaaf.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+tropical-vibe,Tropical Vibe,Rayhaan,,,,assets/productos/tropical-vibe.jpg,,SI,,NO,,NO,NO,Falta categoría
+aquatica,Aquatica,Rayhaan,,,,assets/productos/aquatica.jpg,,SI,,NO,,NO,NO,Falta categoría
+parfum-de-muse-aquila,Parfum de Muse Aquila,L'Affair,,,,assets/productos/parfum-de-muse-aquila.jpg,,SI,,NO,,NO,NO,Falta categoría
+rome-ivory-pour-femme,Rome Ivory Pour Femme,Most Parfums,Femeninos,,,assets/productos/rome-ivory-pour-femme.jpg,,SI,,NO,,NO,NO,
+fragaby-2,Fragaby 2,Armaf,,,,assets/productos/fragaby-2.jpg,,SI,,NO,,NO,NO,Falta categoría
+rome-melancholia-pour-femme,Rome Melancholia Pour Femme,Most Parfums,Femeninos,,,assets/productos/rome-melancholia-pour-femme.jpg,,SI,,NO,,NO,NO,
+rome-extradose-pour-femme,Rome Extradose Pour Femme,Most Parfums,Femeninos,,,assets/productos/rome-extradose-pour-femme.jpg,,SI,,NO,,NO,NO,
+milena,Milena,,,,,assets/productos/milena.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+retinal-shot-tightening-booster,Retinal Shot Tightening Booster,Celimax,Cuidado personal,,,assets/productos/retinal-shot-tightening-booster.jpg,,SI,,NO,,NO,NO,
+golden-praline-bliss,Golden Praline Bliss,Tubbees,,,,assets/productos/golden-praline-bliss.jpg,,SI,,NO,,NO,NO,Falta categoría
+hawas-reina,Hawas Reina,Rasasi,,,,assets/productos/hawas-reina.jpg,,SI,,NO,,NO,NO,Falta categoría
+vogue-party,Vogue Party,Maison Alhambra,,,,assets/productos/vogue-party.jpg,,SI,,NO,,NO,NO,Falta categoría
+candy-apple,Candy Apple,Tubbees,,,,assets/productos/candy-apple.jpg,,SI,,NO,,NO,NO,Falta categoría
+papillon-d-or-pour-femme,Papillon D'Or Pour Femme,Maison Alhambra,Femeninos,,,assets/productos/papillon-d-or-pour-femme.jpg,,SI,,NO,,NO,NO,
+delilah-blanc,Delilah Blanc,Maison Alhambra,,,,assets/productos/delilah-blanc.jpg,,SI,,NO,,NO,NO,Falta categoría
+raneen,Raneen,Asdaaf,,,,assets/productos/raneen.jpg,,SI,,NO,,NO,NO,Falta categoría
+oh-honey,Oh Honey,Maison Asrar,,,,assets/productos/oh-honey.jpg,,SI,,NO,,NO,NO,Falta categoría
+atlas-canyon,Atlas Canyon,Lattafa,,,,assets/productos/atlas-canyon.jpg,,SI,,NO,,NO,NO,Falta categoría
+amnia,Amnia,Al Wataniah,,,,assets/productos/amnia.jpg,,SI,,NO,,NO,NO,Falta categoría
+layaan,Layaan,,,,,assets/productos/layaan.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+opulent-dubai,Opulent Dubai,Lattafa,,,,assets/productos/opulent-dubai.jpg,,SI,,NO,,NO,NO,Falta categoría
+jouri,Jouri,Lattafa,,,,assets/productos/jouri.jpg,,SI,,NO,,NO,NO,Falta categoría
+petra,Petra,Lattafa,,,,assets/productos/petra.jpg,,SI,,NO,,NO,NO,Falta categoría
+stop-wait-go,Stop Wait Go,Lattafa,,,,assets/productos/stop-wait-go.jpg,,SI,,NO,,NO,NO,¿Es Infantiles? · Falta categoría
+khamrah,Khamrah,Lattafa,,,,assets/productos/khamrah.jpg,,SI,,NO,,NO,NO,Falta categoría
+angham,Angham,Lattafa,,,,assets/productos/angham.jpg,,SI,,NO,,NO,NO,Falta categoría
+riders,Riders,Lattafa,,,,assets/productos/riders.jpg,,SI,,NO,,NO,NO,¿Es Infantiles? · Falta categoría
+ameerat-al-arab-sugar-crown,Ameerat Al Arab Sugar Crown,Asdaaf,,,,assets/productos/ameerat-al-arab-sugar-crown.jpg,,SI,,NO,,NO,NO,Falta categoría
+nasamaat,Nasamaat,Lattafa,,,,assets/productos/nasamaat.jpg,,SI,,NO,,NO,NO,La caja dice Nasamaat y el frasco Nasmaat: revisar · Falta categoría
+marshmallow-blush,Marshmallow Blush,Paris Corner,,,,assets/productos/marshmallow-blush.jpg,,SI,,NO,,NO,NO,Falta categoría
+fayora-oshino,Fayora Oshino,Paris Corner,,,,assets/productos/fayora-oshino.jpg,,SI,,NO,,NO,NO,Falta categoría
+fatima,Fatima,Zimaya,,,,assets/productos/fatima.jpg,,SI,,NO,,NO,NO,Falta categoría
+habik,Habik,Lattafa,,,,assets/productos/habik.jpg,,SI,,NO,,NO,NO,Falta categoría
+qimmah-for-women,Qimmah For Women,Lattafa,Femeninos,,,assets/productos/qimmah-for-women.jpg,,SI,,NO,,NO,NO,
+victoria,Victoria,Lattafa,,,,assets/productos/victoria.jpg,,SI,,NO,,NO,NO,Falta categoría
+leonie-intense,Léonie Intense,Maison Alhambra,,,,assets/productos/leonie-intense.jpg,,SI,,NO,,NO,NO,Falta categoría
+haya,Haya,Lattafa,,,,assets/productos/haya.jpg,,SI,,NO,,NO,NO,Falta categoría
+qaed-al-fursan-unlimited,Qaed Al Fursan Unlimited,Lattafa,,,,assets/productos/qaed-al-fursan-unlimited.jpg,,SI,,NO,,NO,NO,Falta categoría
+afeef,Afeef,Lattafa,,,,assets/productos/afeef.jpg,,SI,,NO,,NO,NO,Falta categoría
+hawas-for-her-diva,Hawas For Her Diva,Rasasi,Femeninos,,,assets/productos/hawas-for-her-diva.jpg,,SI,,NO,,NO,NO,
+teriaq-intense,Teriaq Intense,Lattafa,,,,assets/productos/teriaq-intense.jpg,,SI,,NO,,NO,NO,Falta categoría
+bade-e-al-oud-noble-blush,Bade'e Al Oud Noble Blush,Lattafa,,,,assets/productos/bade-e-al-oud-noble-blush.jpg,,SI,,NO,,NO,NO,Falta categoría
+bade-e-al-oud-sublime,Bade'e Al Oud Sublime,Lattafa,,,,assets/productos/bade-e-al-oud-sublime.jpg,,SI,,NO,,NO,NO,Falta categoría
+sakeena,Sakeena,Lattafa,,,,assets/productos/sakeena.jpg,,SI,,NO,,NO,NO,Falta categoría
+hayaati-florence,Hayaati Florence,Lattafa,,,,assets/productos/hayaati-florence.jpg,,SI,,NO,,NO,NO,Falta categoría
+nebras-elixir,Nebras Elixir,Lattafa,,,,assets/productos/nebras-elixir.jpg,,SI,,NO,,NO,NO,Falta categoría
+mayar-cherry-intense,Mayar Cherry Intense,Lattafa,,,,assets/productos/mayar-cherry-intense.jpg,,SI,,NO,,NO,NO,Falta categoría
+nebras,Nebras,Lattafa,,,,assets/productos/nebras.jpg,,SI,,NO,,NO,NO,Falta categoría
+mayar,Mayar,Lattafa,,,,assets/productos/mayar.jpg,,SI,,NO,,NO,NO,Falta categoría
+yara-elixir,Yara Elixir,Lattafa,,,,assets/productos/yara-elixir.jpg,,SI,,NO,,NO,NO,Falta categoría
+yara-tous,Yara Tous,Lattafa,,,,assets/productos/yara-tous.jpg,,SI,,NO,,NO,NO,Falta categoría
+mayar-natural-intense,Mayar Natural Intense,Lattafa,,,,assets/productos/mayar-natural-intense.jpg,,SI,,NO,,NO,NO,Falta categoría
+yara-candy,Yara Candy,Lattafa,,,,assets/productos/yara-candy.jpg,,SI,,NO,,NO,NO,Falta categoría
+yara-moi,Yara Moi,Lattafa,,,,assets/productos/yara-moi.jpg,,SI,,NO,,NO,NO,Falta categoría
+yara,Yara,Lattafa,,,,assets/productos/yara.jpg,,SI,,NO,,NO,NO,Falta categoría
+musamam,Musamam,Lattafa,,,,assets/productos/musamam.jpg,,SI,,NO,,NO,NO,Confirmar variante (foto parecida a Musamam White Intense) · Falta categoría
+musamam-white-intense,Musamam White Intense,Lattafa,,,,assets/productos/musamam-white-intense.jpg,,SI,,NO,,NO,NO,Falta categoría
+9-am-pour-femme,9 AM Pour Femme,Afnan,Femeninos,,,assets/productos/9-am-pour-femme.jpg,,SI,,NO,,NO,NO,
+sabah-al-ward-caja-rosa,Sabah Al Ward (caja rosa),Al Wataniah,,,,assets/productos/sabah-al-ward-caja-rosa.jpg,,SI,,NO,,NO,NO,Confirmar nombre de la variante · Falta categoría
+ameerati,Ameerati,Al Wataniah,,,,assets/productos/ameerati.jpg,,SI,,NO,,NO,NO,Falta categoría
+sabah-al-ward-garden-of-eden,Sabah Al Ward Garden of Eden,Al Wataniah,,,,assets/productos/sabah-al-ward-garden-of-eden.jpg,,SI,,NO,,NO,NO,Falta categoría
+tiara,Tiara,Al Wataniah,,,,assets/productos/tiara.jpg,,SI,,NO,,NO,NO,Falta categoría
+beach-party,Beach Party,Armaf,,,,assets/productos/beach-party.jpg,,SI,,NO,,NO,NO,Falta categoría
+al-angallus-castilla,Al Angallus Castilla,Al Wataniah,,,,assets/productos/al-angallus-castilla.jpg,,SI,,NO,,NO,NO,Falta categoría
+fakhar-lattafa-dorado,Fakhar Lattafa (dorado),Lattafa,,,,assets/productos/fakhar-lattafa-dorado.jpg,,SI,,NO,,NO,NO,Falta categoría
+ansaam-gold,Ansaam Gold,Lattafa,,,,assets/productos/ansaam-gold.jpg,,SI,,NO,,NO,NO,Falta categoría
+club-de-nuit-maleka,Club de Nuit Maleka,Armaf,,,,assets/productos/club-de-nuit-maleka.jpg,,SI,,NO,,NO,NO,Falta categoría
+asad-elixir,Asad Elixir,Lattafa,,,,assets/productos/asad-elixir.jpg,,SI,,NO,,NO,NO,Falta categoría
+atheeri,Atheeri,Lattafa,,,,assets/productos/atheeri.jpg,,SI,,NO,,NO,NO,Falta categoría
+her-confession,Her Confession,Lattafa,,,,assets/productos/her-confession.jpg,,SI,,NO,,NO,NO,Falta categoría
+eclaire-banoffi,Eclaire Banoffi,Lattafa,,,,assets/productos/eclaire-banoffi.jpg,,SI,,NO,,NO,NO,Falta categoría
+eclaire,Eclaire,Lattafa,,,,assets/productos/eclaire.jpg,,SI,,NO,,NO,NO,Falta categoría
+hayaati,Hayaati,,,,,assets/productos/hayaati.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+philos-pura,Philos Pura,,,,,assets/productos/philos-pura.jpg,,SI,,NO,,NO,NO,Falta categoría · Falta marca
+the-kingdom,The Kingdom,Lattafa,,,,assets/productos/the-kingdom.jpg,,SI,,NO,,NO,NO,Falta categoría
+odyssey-go-mango,Odyssey Go Mango,Armaf,,,,assets/productos/odyssey-go-mango.jpg,,SI,,NO,,NO,NO,Falta categoría
+hawas-for-him-chrome,Hawas For Him Chrome,Rasasi,Masculinos,,,assets/productos/hawas-for-him-chrome.jpg,,SI,,NO,,NO,NO,
+glacier-bold,Glacier Bold,Maison Alhambra,,,,assets/productos/glacier-bold.jpg,,SI,,NO,,NO,NO,Falta categoría
+your-touch-extrait,Your Touch Extrait,Maison Alhambra,,,,assets/productos/your-touch-extrait.jpg,,SI,,NO,,NO,NO,Falta categoría
+hawas-for-him-malibu,Hawas For Him Malibu,Rasasi,Masculinos,,,assets/productos/hawas-for-him-malibu.jpg,,SI,,NO,,NO,NO,
+panther-pour-homme,Panther Pour Homme,Maison Alhambra,Masculinos,,,assets/productos/panther-pour-homme.jpg,,SI,,NO,,NO,NO,
+hercules,Hercules,Maison Alhambra,,,,assets/productos/hercules.jpg,,SI,,NO,,NO,NO,Falta categoría
+pacific-blue,Pacific Blue,Maison Alhambra,,,,assets/productos/pacific-blue.jpg,,SI,,NO,,NO,NO,Falta categoría
+adeeb,Adeeb,Lattafa,,,,assets/productos/adeeb.jpg,,SI,,NO,,NO,NO,Falta categoría
+jasoor,Jasoor,Lattafa,,,,assets/productos/jasoor.jpg,,SI,,NO,,NO,NO,Falta categoría
+glacier-gold,Glacier Gold,Maison Alhambra,,,,assets/productos/glacier-gold.jpg,,SI,,NO,,NO,NO,Falta categoría
+jorge-di-profumo,Jorge Di Profumo,Maison Alhambra,,,,assets/productos/jorge-di-profumo.jpg,,SI,,NO,,NO,NO,Falta categoría
+extravagant-lover,Extravagant Lover,Maison Alhambra,,,,assets/productos/extravagant-lover.jpg,,SI,,NO,,NO,NO,Falta categoría
+imperial-blue,Imperial Blue,Riiffs,,,,assets/productos/imperial-blue.jpg,,SI,,NO,,NO,NO,Falta categoría
+hawas-for-him-black,Hawas For Him Black,Rasasi,Masculinos,,,assets/productos/hawas-for-him-black.jpg,,SI,,NO,,NO,NO,

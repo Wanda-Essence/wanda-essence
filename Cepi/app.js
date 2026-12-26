@@ -2,15 +2,23 @@
 
 const TELEFONO_TIENDA = "5493757679649";
 // Poné false para ocultar el banner superior de vista previa.
-const MOSTRAR_BANNER = true;
+const MOSTRAR_BANNER = false;
 // Pegá aquí la URL de Google Sheets publicado como CSV (Archivo > Compartir > Publicar en la web > CSV).
 // Si queda vacío (""), se usa el catálogo local de respaldo.
-const GOOGLE_SHEETS_CSV_URL = "";
+const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT-ZUCZ6z9teRE0Y_wFw0meFN3vbZxbRFRonU1k3A5B9dKea4EzIReknBOFb_bDzodg-80d2fR7Zjck/pub?gid=1391113130&single=true&output=csv";
 const SHEETS_TIMEOUT_MS = 8000;
 
 const STORAGE_KEY = "wanda-essence-pedido-v2";
 const CART_KEY_SEPARATOR = "::";
 const ALLOWED_VARIANT_IDS = new Set(["original", "decant-10ml"]);
+const VALID_CATEGORIES = [
+  "Femeninos",
+  "Masculinos",
+  "Unisex",
+  "Infantiles",
+  "Cuidado personal",
+  "Perfumes de ambientes"
+];
 
 const FALLBACK_PERFUMES = [
   {
@@ -506,7 +514,8 @@ function renderProductCard(product) {
 
 function renderCategoryFilters() {
   if (!elements.categoryFilters) return;
-  const categories = ["Todos", ...new Set(state.products.map((product) => product.category).filter(Boolean))];
+  const availableCategories = new Set(state.products.map((product) => product.category).filter(Boolean));
+  const categories = ["Todos", ...VALID_CATEGORIES.filter((category) => availableCategories.has(category))];
   if (!categories.includes(state.category)) state.category = "Todos";
   elements.categoryFilters.innerHTML = categories
     .map((category) => {
@@ -625,16 +634,8 @@ function changeQuantity(cartKey, delta) {
   if (nextQuantity <= 0) state.cart.delete(cartKey);
   else state.cart.set(cartKey, Math.min(nextQuantity, 99));
   saveCart();
-  renderCategoryFilters();
   renderProducts();
   renderCart();
-
-  loadCatalogFromSheet().then(() => {
-    loadCart();
-    renderCategoryFilters();
-    renderProducts();
-    renderCart();
-  });
 }
 
 function clearCart() {
@@ -659,6 +660,9 @@ function createWhatsAppMessage() {
     ({ product, variant, quantity }, index) =>
       `${index + 1}. ${quantity} x ${product.name} (${variant.label}) — ${formatPrice(variant.price)} c/u — Subtotal: ${formatPrice(variant.price * quantity)}`
   );
+  const closingQuestion = state.delivery === "Retiro"
+    ? "¿Me confirman disponibilidad?"
+    : "¿Me confirman disponibilidad y costo de envío?";
   return [
     `Hola Wanda Essence, soy ${state.customerName.trim()}`,
     "",
@@ -667,7 +671,7 @@ function createWhatsAppMessage() {
     `Total estimado: ${formatPrice(getCartTotal())}`,
     `Modalidad: ${state.delivery}`,
     "",
-    "¿Me confirman disponibilidad y costo de envío?"
+    closingQuestion
   ].join("\n");
 }
 
