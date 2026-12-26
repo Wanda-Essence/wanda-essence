@@ -356,13 +356,18 @@ async function loadCatalogFromSheet() {
 
   try {
     const response = await window.fetch(url, { cache: "no-store", signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
     const csvText = await response.text();
-    const parsedProducts = mapSheetRowsToProducts(parseCsv(csvText));
-    if (!parsedProducts.length) throw new Error("La planilla no devolvió productos activos válidos");
+    const rows = parseCsv(csvText);
+    const parsedProducts = mapSheetRowsToProducts(rows);
+    if (!parsedProducts.length) {
+      const headers = Array.isArray(rows[0]) ? rows[0].join(" | ") : "sin encabezados";
+      throw new Error(`La planilla no devolvió productos activos válidos (filas: ${rows.length}, encabezados: ${headers})`);
+    }
     state.products = parsedProducts;
     state.catalogNotice = "";
   } catch (error) {
+    console.warn("[Wanda Essence] Fallo al cargar Google Sheets CSV:", error?.name === "AbortError" ? `Timeout (${SHEETS_TIMEOUT_MS}ms)` : error?.message || error);
     state.products = FALLBACK_PERFUMES;
     state.catalogNotice = "No pudimos actualizar desde Google Sheets. Mostramos el catálogo de respaldo.";
   } finally {
@@ -740,7 +745,7 @@ function init() {
     if (heroVideo.error) hideBrokenVideo();
     if (typeof heroVideo.play === "function") {
       const playback = heroVideo.play();
-      if (playback && typeof playback.catch === "function") playback.catch(() => {});
+      if (playback && typeof playback.catch === "function") playback.catch(() => { });
     }
   }
 
