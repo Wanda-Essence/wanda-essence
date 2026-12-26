@@ -8,30 +8,10 @@
     <meta name="description" content="Catálogo boutique de perfumes árabes, de diseñador y nicho de Wanda Essence." />
     <title>Wanda Essence · Catálogo de perfumes</title>
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="Wanda Essence" />
     <meta property="og:title" content="Wanda Essence" />
     <meta property="og:description" content="Perfumes árabes, de diseñador y nicho al mejor precio en Wanda" />
-    <script>
-      tailwind = {
-        config: {
-          theme: {
-            extend: {
-              colors: {
-                ink: '#0b0b0b',
-                card: '#161616',
-                gold: '#d4af37',
-                whatsapp: '#25D366'
-              },
-              fontFamily: {
-                display: ['Cormorant Garamond', 'serif'],
-                sans: ['Manrope', 'sans-serif']
-              }
-            }
-          }
-        }
-      };
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -51,7 +31,7 @@
           <span class="wordmark__monogram">W</span>
           <span class="wordmark__text">Wanda Essence</span>
         </a>
-        <a class="instagram-link" href="https://www.instagram.com/wanda_essence26/" target="_blank" rel="noreferrer" aria-label="Abrir Instagram de Wanda Essence">
+        <a class="instagram-link" href="https://www.instagram.com/wanda_essence26/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Wanda Essence">
           <span class="instagram-link__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>
           </span>
@@ -149,7 +129,7 @@
 
     <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
       <div class="cart-backdrop" data-action="close-cart"></div>
-      <section class="cart-panel" aria-labelledby="cart-title">
+      <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="cart-panel__header">
           <div>
             <p class="eyebrow"><span></span> Resumen</p>

@@ -1,0 +1,7 @@
+id,nombre,marca,categoria,descripcion,ocasion,imagen,precio_original,disponible_original,precio_decant_10ml,disponible_decant_10ml,precio_decant_20ml,disponible_decant_20ml,activo
+mayar-natural-intense,Mayar Natural Intense,Lattafa,Femeninos,"Agua de coco, melón, higo, jazmín y vainilla",Fresco / Verano,,50000,SI,,NO,,NO,SI
+sevilla,Sevilla,Al Wataniah,Femeninos,"Manzana, piña, cereza, frambuesa y vainilla",Dulce / Diario,,55000,SI,,NO,,NO,SI
+amber-oud-gold-edition,Amber Oud Gold Edition,Al Haramain,Unisex,"Melón, piña, ámbar, vainilla y almizcle",Lujo / Alta duración,,105000,SI,,NO,,NO,SI
+odyssey-bahamas,Odyssey Bahamas,Armaf,Masculinos,"Melón, manzana verde, notas marinas y cedro",Tropical / Fresco,,48000,SI,,NO,,NO,SI
+badee-al-oud-oud-for-glory,Bade'e Al Oud Oud for Glory,Lattafa,Masculinos,"Oud, azafrán, nuez moscada, pachulí y almizcle",Noche / Intenso,,46000,SI,,NO,,NO,SI
+imperial-blue,Imperial Blue,Riiffs,Masculinos,"Cítricos frescos, notas amaderadas y especias",Elegante / Todo el día,,58000,SI,,NO,,NO,SI

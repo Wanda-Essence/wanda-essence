@@ -3,75 +3,108 @@
 const TELEFONO_TIENDA = "5493757679649";
 // Poné false para ocultar el banner superior de vista previa.
 const MOSTRAR_BANNER = true;
+// Pegá aquí la URL de Google Sheets publicado como CSV (Archivo > Compartir > Publicar en la web > CSV).
+// Si queda vacío (""), se usa el catálogo local de respaldo.
+const GOOGLE_SHEETS_CSV_URL = "";
+const SHEETS_TIMEOUT_MS = 8000;
 
-const STORAGE_KEY = "wanda-essence-pedido-v1";
+const STORAGE_KEY = "wanda-essence-pedido-v2";
+const CART_KEY_SEPARATOR = "::";
 
-const PERFUMES = [
+const FALLBACK_PERFUMES = [
   {
     id: "mayar-natural-intense",
     name: "Mayar Natural Intense",
     brand: "Lattafa",
     category: "Femeninos",
-    price: 44000,
     notes: "Agua de coco, melón, higo, jazmín y vainilla",
     occasion: "Fresco / Verano",
-    number: "01"
+    number: "01",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 44000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   },
   {
     id: "sevilla",
     name: "Sevilla",
     brand: "Al Wataniah",
     category: "Femeninos",
-    price: 44000,
     notes: "Manzana, piña, cereza, frambuesa y vainilla",
     occasion: "Dulce / Diario",
-    number: "02"
+    number: "02",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 44000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   },
   {
     id: "amber-oud-gold-edition",
     name: "Amber Oud Gold Edition",
     brand: "Al Haramain",
     category: "Unisex",
-    price: 105000,
     notes: "Melón, piña, ámbar, vainilla y almizcle",
     occasion: "Lujo / Alta duración",
-    number: "03"
+    number: "03",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 105000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   },
   {
     id: "odyssey-bahamas",
     name: "Odyssey Bahamas",
     brand: "Armaf",
     category: "Masculinos",
-    price: 48000,
     notes: "Melón, manzana verde, notas marinas y cedro",
     occasion: "Tropical / Fresco",
-    number: "04"
+    number: "04",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 48000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   },
   {
     id: "badee-al-oud-oud-for-glory",
     name: "Bade'e Al Oud Oud for Glory",
     brand: "Lattafa",
     category: "Masculinos",
-    price: 46000,
     notes: "Oud, azafrán, nuez moscada, pachulí y almizcle",
     occasion: "Noche / Intenso",
-    number: "05"
+    number: "05",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 46000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   },
   {
     id: "imperial-blue",
     name: "Imperial Blue",
     brand: "Riiffs",
     category: "Masculinos",
-    price: 58000,
     notes: "Cítricos frescos, notas amaderadas y especias",
     occasion: "Elegante / Todo el día",
-    number: "06"
+    number: "06",
+    variants: [
+      { id: "original", label: "Original", shortLabel: "Original", price: 58000, available: true },
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+    ]
   }
 ];
 
 const state = {
+  products: FALLBACK_PERFUMES,
+  isLoading: false,
+  catalogNotice: "",
   query: "",
   category: "Todos",
+  selectedVariants: new Map(),
   cart: new Map(),
   cartOpen: false,
   customerName: "",
@@ -97,14 +130,257 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+function isValidPrice(value) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+function isVariantAvailable(variant) {
+  return Boolean(variant && variant.available && isValidPrice(variant.price));
+}
+
+function getCartKey(productId, variantId) {
+  return `${productId}${CART_KEY_SEPARATOR}${variantId}`;
+}
+
+function parseCartKey(key) {
+  if (typeof key !== "string") return null;
+  const separatorIndex = key.indexOf(CART_KEY_SEPARATOR);
+  if (separatorIndex <= 0) return null;
+  return {
+    productId: key.slice(0, separatorIndex),
+    variantId: key.slice(separatorIndex + CART_KEY_SEPARATOR.length)
+  };
+}
+
+function getProductVariant(product, variantId) {
+  if (!product || !Array.isArray(product.variants)) return null;
+  return product.variants.find((variant) => variant.id === variantId) || null;
+}
+
+function getSelectedVariant(product) {
+  if (!product || !Array.isArray(product.variants) || !product.variants.length) return null;
+  const savedId = state.selectedVariants.get(product.id);
+  const selected = savedId ? getProductVariant(product, savedId) : null;
+  if (selected) return selected;
+  return product.variants.find(isVariantAvailable) || product.variants[0];
+}
+
 function formatPrice(value) {
   return `$ ${new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 }).format(value)}`;
 }
 
+function sanitizeImageUrl(url) {
+  if (typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^[a-z0-9_./-]+$/i.test(trimmed) && !trimmed.startsWith("//")) return trimmed;
+  return "";
+}
+
+function parseCsv(text) {
+  const cleanText = String(text || "").replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < cleanText.length; i += 1) {
+    const char = cleanText[i];
+    const nextChar = cleanText[i + 1];
+
+    if (inQuotes) {
+      if (char === '"' && nextChar === '"') {
+        cell += '"';
+        i += 1;
+      } else if (char === '"') {
+        inQuotes = false;
+      } else {
+        cell += char;
+      }
+      continue;
+    }
+
+    if (char === '"') {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\r" && nextChar === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+      i += 1;
+    } else if (char === "\n" || char === "\r") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+function parseSheetBoolean(value, defaultValue = true) {
+  const normalized = normalizeText(String(value ?? "").trim());
+  if (!normalized) return defaultValue;
+  if (["si", "true", "1", "yes", "activo", "disponible"].includes(normalized)) return true;
+  if (["no", "false", "0", "inactivo", "agotado"].includes(normalized)) return false;
+  return defaultValue;
+}
+
+function parseSheetPrice(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return null;
+  const cleaned = raw.replace(/[^\d.,-]/g, "").replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
+  const parsed = Number(cleaned);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : null;
+}
+
+function slugify(value) {
+  return normalizeText(value)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function mapSheetRowsToProducts(rows) {
+  if (!Array.isArray(rows) || rows.length < 2) return [];
+  const headers = rows[0].map((header) => normalizeText(String(header || "").trim()).replace(/\s+/g, "_"));
+  const seenIds = new Set();
+  const products = [];
+
+  for (let i = 1; i < rows.length; i += 1) {
+    const row = rows[i];
+    if (!row || row.every((cell) => !String(cell || "").trim())) continue;
+
+    const record = {};
+    headers.forEach((header, index) => {
+      if (header) record[header] = String(row[index] ?? "").trim();
+    });
+
+    const active = parseSheetBoolean(record.activo ?? record.active, true);
+    if (!active) continue;
+
+    const name = record.nombre || record.name || "";
+    const id = slugify(record.id || name);
+    if (!id || !name || seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const originalPrice = parseSheetPrice(record.precio_original);
+    const decant10Price = parseSheetPrice(record.precio_decant_10ml);
+    const decant20Price = parseSheetPrice(record.precio_decant_20ml);
+
+    const variants = [
+      {
+        id: "original",
+        label: "Original",
+        shortLabel: "Original",
+        price: originalPrice,
+        available: originalPrice !== null && parseSheetBoolean(record.disponible_original, true)
+      },
+      {
+        id: "decant-10ml",
+        label: "Decant 10 ml",
+        shortLabel: "10 ml",
+        price: decant10Price,
+        available: decant10Price !== null && parseSheetBoolean(record.disponible_decant_10ml, true)
+      },
+      {
+        id: "decant-20ml",
+        label: "Decant 20 ml",
+        shortLabel: "20 ml",
+        price: decant20Price,
+        available: decant20Price !== null && parseSheetBoolean(record.disponible_decant_20ml, true)
+      }
+    ];
+
+    products.push({
+      id,
+      name,
+      brand: record.marca || record.brand || "Wanda Essence",
+      category: record.categoria || record.category || "Unisex",
+      notes: record.descripcion || record.notas || record.notes || "",
+      occasion: record.ocasion || record.occasion || "Esencia seleccionada",
+      image: sanitizeImageUrl(record.imagen || record.image || ""),
+      number: String(products.length + 1).padStart(2, "0"),
+      variants
+    });
+  }
+
+  return products;
+}
+
+async function loadCatalogFromSheet() {
+  const demoMode = new URLSearchParams(window.location.search).get("demo");
+  const configuredUrl = GOOGLE_SHEETS_CSV_URL.trim();
+
+  // Mecanismo temporal de prueba local: ?demo=error simula un fallo de conexión solo si no hay URL de producción.
+  if (!configuredUrl && demoMode === "error") {
+    state.isLoading = true;
+    state.catalogNotice = "";
+    renderProducts();
+    try {
+      throw new Error("Simulación temporal de error de conexión (?demo=error)");
+    } catch (error) {
+      state.products = FALLBACK_PERFUMES;
+      state.catalogNotice = "No pudimos actualizar desde Google Sheets. Mostramos el catálogo de respaldo.";
+    } finally {
+      state.isLoading = false;
+    }
+    return;
+  }
+
+  const isDemoCsv = demoMode === "csv";
+  const url = configuredUrl || (isDemoCsv ? "wanda_essence_catalogo_demo.csv" : "");
+  if (!url) {
+    state.products = FALLBACK_PERFUMES;
+    state.catalogNotice = "";
+    return;
+  }
+
+  state.isLoading = true;
+  state.catalogNotice = "";
+  renderProducts();
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), SHEETS_TIMEOUT_MS);
+
+  try {
+    const response = await window.fetch(url, { cache: "no-store", signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const csvText = await response.text();
+    const parsedProducts = mapSheetRowsToProducts(parseCsv(csvText));
+    if (!parsedProducts.length) throw new Error("La planilla no devolvió productos activos válidos");
+    state.products = parsedProducts;
+    state.catalogNotice = "";
+  } catch (error) {
+    state.products = FALLBACK_PERFUMES;
+    state.catalogNotice = "No pudimos actualizar desde Google Sheets. Mostramos el catálogo de respaldo.";
+  } finally {
+    window.clearTimeout(timeoutId);
+    state.isLoading = false;
+  }
+}
+
 function getCartEntries() {
   return [...state.cart.entries()]
-    .map(([id, quantity]) => ({ product: PERFUMES.find((perfume) => perfume.id === id), quantity }))
-    .filter((entry) => entry.product && entry.quantity > 0);
+    .map(([key, quantity]) => {
+      const parsed = parseCartKey(key);
+      if (!parsed) return null;
+      const product = state.products.find((perfume) => perfume.id === parsed.productId);
+      const variant = getProductVariant(product, parsed.variantId);
+      return { key, product, variant, quantity };
+    })
+    .filter((entry) => entry && entry.product && isVariantAvailable(entry.variant) && entry.quantity > 0);
 }
 
 function getCartCount() {
@@ -112,12 +388,12 @@ function getCartCount() {
 }
 
 function getCartTotal() {
-  return getCartEntries().reduce((total, entry) => total + entry.product.price * entry.quantity, 0);
+  return getCartEntries().reduce((total, entry) => total + entry.variant.price * entry.quantity, 0);
 }
 
 function getFilteredProducts() {
   const query = normalizeText(state.query.trim());
-  return PERFUMES.filter((product) => {
+  return state.products.filter((product) => {
     const matchesCategory = state.category === "Todos" || product.category === state.category;
     const searchable = normalizeText([product.name, product.brand, product.notes, product.occasion, product.category].join(" "));
     return matchesCategory && (!query || searchable.includes(query));
@@ -127,7 +403,8 @@ function getFilteredProducts() {
 function saveCart() {
   try {
     const data = {
-      items: getCartEntries().map(({ product, quantity }) => [product.id, quantity]),
+      version: 2,
+      items: getCartEntries().map(({ key, quantity }) => [key, quantity]),
       name: state.customerName,
       delivery: state.delivery
     };
@@ -142,13 +419,18 @@ function loadCart() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return;
     const items = Array.isArray(data.items) ? data.items : [];
     items.forEach((item) => {
-      if (!Array.isArray(item)) return;
-      const [id, rawQuantity] = item;
+      if (!Array.isArray(item) || item.length < 2) return;
+      const [key, rawQuantity] = item;
+      const parsed = parseCartKey(key);
+      if (!parsed) return;
+      const product = state.products.find((perfume) => perfume.id === parsed.productId);
+      const variant = getProductVariant(product, parsed.variantId);
       const quantity = Math.floor(Number(rawQuantity));
-      if (PERFUMES.some((perfume) => perfume.id === id) && Number.isFinite(quantity) && quantity > 0) {
-        state.cart.set(id, Math.min(quantity, 99));
+      if (product && isVariantAvailable(variant) && Number.isFinite(quantity) && quantity > 0) {
+        state.cart.set(getCartKey(product.id, variant.id), Math.min(quantity, 99));
       }
     });
     if (typeof data.name === "string") state.customerName = data.name;
@@ -163,9 +445,28 @@ function renderProductCard(product) {
   const escapedBrand = escapeHtml(product.brand);
   const escapedNotes = escapeHtml(product.notes);
   const escapedOccasion = escapeHtml(product.occasion);
-  const quantity = state.cart.get(product.id) || 0;
-  const addedClass = quantity ? " is-added" : "";
-  const buttonLabel = quantity ? `Agregado · ${quantity}` : "Agregar al pedido";
+  const selectedVariant = getSelectedVariant(product);
+  const available = isVariantAvailable(selectedVariant);
+  const cartKey = selectedVariant ? getCartKey(product.id, selectedVariant.id) : "";
+  const quantity = cartKey ? state.cart.get(cartKey) || 0 : 0;
+  const addedClass = available && quantity ? " is-added" : "";
+  const buttonLabel = !available
+    ? "No disponible"
+    : quantity
+      ? `Agregado · ${quantity}`
+      : "Agregar al pedido";
+  const priceText = available ? formatPrice(selectedVariant.price) : "No disponible";
+  const priceClass = available ? "price" : "price price--unavailable";
+  const variantButtons = (product.variants || [])
+    .map((variant) => {
+      const isSelected = selectedVariant && variant.id === selectedVariant.id;
+      const variantAvailable = isVariantAvailable(variant);
+      const activeClass = isSelected ? " is-active" : "";
+      const unavailableClass = !variantAvailable ? " is-unavailable" : "";
+      const statusLabel = variantAvailable ? formatPrice(variant.price) : "No disponible";
+      return `<button class="variant-chip${activeClass}${unavailableClass}" type="button" data-action="select-variant" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(variant.id)}" aria-pressed="${String(isSelected)}" title="${escapeHtml(variant.label)} · ${statusLabel}">${escapeHtml(variant.shortLabel || variant.label)}</button>`;
+    })
+    .join("");
   const photo = product.image
     ? `<img class="product-card__photo" src="${escapeHtml(product.image)}" alt="${escapedName} de ${escapedBrand}" loading="lazy" onerror="this.remove()" />`
     : "";
@@ -193,12 +494,15 @@ function renderProductCard(product) {
         </div>
         <span class="notes-label">Notas olfativas</span>
         <p class="product-card__notes">${escapedNotes}</p>
+        <div class="variant-selector" role="group" aria-label="Presentaciones de ${escapedName}">
+          ${variantButtons}
+        </div>
         <div class="product-card__footer">
           <div>
-            <span class="price-label">Precio</span>
-            <strong class="price">${formatPrice(product.price)}</strong>
+            <span class="price-label">${selectedVariant ? escapeHtml(selectedVariant.label) : "Precio"}</span>
+            <strong class="${priceClass}">${priceText}</strong>
           </div>
-          <button class="add-button${addedClass}" type="button" data-action="add" data-product-id="${product.id}" aria-label="Agregar ${escapedName} al pedido">
+          <button class="add-button${addedClass}" type="button" data-action="add" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(selectedVariant?.id || "")}" ${available ? "" : "disabled"} aria-label="Agregar ${escapedName}${selectedVariant ? ` (${escapeHtml(selectedVariant.label)})` : ""} al pedido">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 8.5h13l-.8 10.2a1.5 1.5 0 0 1-1.5 1.3H7.8a1.5 1.5 0 0 1-1.5-1.3L5.5 8.5Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/></svg>
             <span>${buttonLabel}</span>
           </button>
@@ -208,11 +512,33 @@ function renderProductCard(product) {
   `;
 }
 
+function renderCategoryFilters() {
+  if (!elements.categoryFilters) return;
+  const categories = ["Todos", ...new Set(state.products.map((product) => product.category).filter(Boolean))];
+  if (!categories.includes(state.category)) state.category = "Todos";
+  elements.categoryFilters.innerHTML = categories
+    .map((category) => {
+      const isActive = state.category === category;
+      return `<button class="filter-chip${isActive ? " is-active" : ""}" type="button" data-action="filter-category" data-category="${escapeHtml(category)}" aria-pressed="${String(isActive)}">${escapeHtml(category)}</button>`;
+    })
+    .join("");
+}
+
 function renderProducts() {
+  if (state.isLoading) {
+    elements.productsGrid.innerHTML = `<div class="catalog-status" role="status" aria-live="polite">Cargando esencias...</div>`;
+    elements.emptyState.hidden = true;
+    elements.catalogCount.textContent = "Actualizando catálogo...";
+    return;
+  }
+
   const products = getFilteredProducts();
-  elements.productsGrid.innerHTML = products.map(renderProductCard).join("");
+  const noticeHtml = state.catalogNotice
+    ? `<div class="catalog-notice" role="status">${escapeHtml(state.catalogNotice)}</div>`
+    : "";
+  elements.productsGrid.innerHTML = noticeHtml + products.map(renderProductCard).join("");
   elements.emptyState.hidden = products.length > 0;
-  const total = PERFUMES.length;
+  const total = state.products.length;
   elements.catalogCount.textContent = state.query || state.category !== "Todos"
     ? `${products.length} de ${total} esencias visibles`
     : `${total} esencias seleccionadas`;
@@ -229,19 +555,19 @@ function renderCart() {
   elements.cartPanelTotal.textContent = formatPrice(total);
   elements.cartEmpty.hidden = hasItems;
   elements.cartItems.hidden = !hasItems;
-  elements.cartItems.innerHTML = entries.map(({ product, quantity }) => `
+  elements.cartItems.innerHTML = entries.map(({ key, product, variant, quantity }) => `
     <div class="cart-line">
       <div class="cart-line__swatch" aria-hidden="true">${product.number}</div>
       <div class="cart-line__content">
-        <strong title="${escapeHtml(product.name)}">${escapeHtml(product.name)}</strong>
-        <small>${escapeHtml(product.brand)} · ${formatPrice(product.price)}</small>
-        <span class="qty-control" aria-label="Cantidad de ${escapeHtml(product.name)}">
-          <button type="button" data-action="quantity" data-product-id="${product.id}" data-delta="-1" aria-label="Quitar una unidad">−</button>
+        <strong title="${escapeHtml(product.name)} – ${escapeHtml(variant.label)}">${escapeHtml(product.name)}</strong>
+        <small>${escapeHtml(variant.label)} · ${escapeHtml(product.brand)} · ${formatPrice(variant.price)}</small>
+        <span class="qty-control" aria-label="Cantidad de ${escapeHtml(product.name)} (${escapeHtml(variant.label)})">
+          <button type="button" data-action="quantity" data-cart-key="${escapeHtml(key)}" data-delta="-1" aria-label="Quitar una unidad">−</button>
           <span>${quantity}</span>
-          <button type="button" data-action="quantity" data-product-id="${product.id}" data-delta="1" aria-label="Agregar una unidad">+</button>
+          <button type="button" data-action="quantity" data-cart-key="${escapeHtml(key)}" data-delta="1" aria-label="Agregar una unidad">+</button>
         </span>
       </div>
-      <span class="cart-line__price">${formatPrice(product.price * quantity)}</span>
+      <span class="cart-line__price">${formatPrice(variant.price * quantity)}</span>
     </div>
   `).join("");
   updateCheckoutState();
@@ -255,32 +581,68 @@ function updateCheckoutState() {
   elements.clearCartButton.hidden = !hasItems;
 }
 
+function getCartFocusableElements() {
+  if (!elements.cartPanel) return [];
+  const selector = 'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+  return [...elements.cartPanel.querySelectorAll(selector)].filter(
+    (el) => !el.closest("[hidden]") && el.offsetParent !== null
+  );
+}
+
 function setCartOpen(isOpen) {
   state.cartOpen = isOpen;
   elements.cartDrawer.classList.toggle("is-open", isOpen);
   elements.cartDrawer.setAttribute("aria-hidden", String(!isOpen));
   elements.cartToggle.setAttribute("aria-expanded", String(isOpen));
   document.body.classList.toggle("cart-is-open", isOpen);
-  if (isOpen) elements.cartPanel.querySelector(".icon-button")?.focus();
+  if (isOpen) {
+    const focusables = getCartFocusableElements();
+    (focusables[0] || elements.cartPanel.querySelector(".icon-button"))?.focus();
+  } else {
+    elements.cartToggle.focus();
+  }
 }
 
-function addToCart(productId) {
-  const nextQuantity = (state.cart.get(productId) || 0) + 1;
-  state.cart.set(productId, nextQuantity);
+function selectVariant(productId, variantId) {
+  const product = state.products.find((item) => item.id === productId);
+  const variant = getProductVariant(product, variantId);
+  if (!product || !variant) return;
+  state.selectedVariants.set(productId, variantId);
+  renderProducts();
+}
+
+function addToCart(productId, variantId) {
+  const product = state.products.find((item) => item.id === productId);
+  const variant = getProductVariant(product, variantId) || getSelectedVariant(product);
+  if (!product || !isVariantAvailable(variant)) {
+    showToast("Esta presentación no está disponible");
+    return;
+  }
+  const key = getCartKey(product.id, variant.id);
+  const nextQuantity = Math.min((state.cart.get(key) || 0) + 1, 99);
+  state.cart.set(key, nextQuantity);
   saveCart();
   renderProducts();
   renderCart();
-  const product = PERFUMES.find((item) => item.id === productId);
-  showToast(`${product.name} se agregó a tu pedido`);
+  showToast(`${product.name} (${variant.label}) se agregó a tu pedido`);
 }
 
-function changeQuantity(productId, delta) {
-  const nextQuantity = (state.cart.get(productId) || 0) + delta;
-  if (nextQuantity <= 0) state.cart.delete(productId);
-  else state.cart.set(productId, nextQuantity);
+function changeQuantity(cartKey, delta) {
+  if (!cartKey) return;
+  const nextQuantity = (state.cart.get(cartKey) || 0) + delta;
+  if (nextQuantity <= 0) state.cart.delete(cartKey);
+  else state.cart.set(cartKey, Math.min(nextQuantity, 99));
   saveCart();
+  renderCategoryFilters();
   renderProducts();
   renderCart();
+
+  loadCatalogFromSheet().then(() => {
+    loadCart();
+    renderCategoryFilters();
+    renderProducts();
+    renderCart();
+  });
 }
 
 function clearCart() {
@@ -301,7 +663,10 @@ function showToast(message) {
 }
 
 function createWhatsAppMessage() {
-  const lines = getCartEntries().map(({ product, quantity }, index) => `${index + 1}. ${quantity} x ${product.name} — ${formatPrice(product.price * quantity)}`);
+  const lines = getCartEntries().map(
+    ({ product, variant, quantity }, index) =>
+      `${index + 1}. ${quantity} x ${product.name} (${variant.label}) — ${formatPrice(variant.price)} c/u — Subtotal: ${formatPrice(variant.price * quantity)}`
+  );
   return [
     `Hola Wanda Essence, soy ${state.customerName.trim()}`,
     "",
@@ -336,8 +701,14 @@ function handleActionClick(event) {
   const target = event.target.closest("[data-action]");
   if (!target) return;
   const action = target.dataset.action;
-  if (action === "add") addToCart(target.dataset.productId);
-  if (action === "quantity") changeQuantity(target.dataset.productId, Number(target.dataset.delta));
+  if (action === "filter-category") {
+    state.category = target.dataset.category || "Todos";
+    renderCategoryFilters();
+    renderProducts();
+  }
+  if (action === "select-variant") selectVariant(target.dataset.productId, target.dataset.variantId);
+  if (action === "add") addToCart(target.dataset.productId, target.dataset.variantId);
+  if (action === "quantity") changeQuantity(target.dataset.cartKey, Number(target.dataset.delta));
   if (action === "close-cart") setCartOpen(false);
   if (action === "clear-cart") clearCart();
   if (action === "clear-search") clearSearch();
@@ -347,6 +718,7 @@ function init() {
   elements.productsGrid = document.querySelector("#products-grid");
   elements.emptyState = document.querySelector("#empty-state");
   elements.catalogCount = document.querySelector("#catalog-count");
+  elements.categoryFilters = document.querySelector("#category-filters");
   elements.search = document.querySelector("#product-search");
   elements.cartToggle = document.querySelector("#cart-toggle");
   elements.cartDrawer = document.querySelector("#cart-drawer");
@@ -401,31 +773,46 @@ function init() {
     renderProducts();
   });
 
-  document.querySelectorAll("[data-category]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.category = button.dataset.category;
-      document.querySelectorAll("[data-category]").forEach((chip) => {
-        const isActive = chip === button;
-        chip.classList.toggle("is-active", isActive);
-        chip.setAttribute("aria-pressed", String(isActive));
-      });
-      renderProducts();
-    });
-  });
-
   document.addEventListener("click", handleActionClick);
   elements.cartToggle.addEventListener("click", () => setCartOpen(!state.cartOpen));
   elements.whatsappButton.addEventListener("click", sendWhatsAppOrder);
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state.cartOpen) setCartOpen(false);
+    if (event.key === "Escape" && state.cartOpen) {
+      setCartOpen(false);
+      return;
+    }
+    if (event.key === "Tab" && state.cartOpen) {
+      const focusables = getCartFocusableElements();
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       elements.search.focus();
     }
   });
 
+  renderCategoryFilters();
   renderProducts();
   renderCart();
+
+  loadCatalogFromSheet().then(() => {
+    loadCart();
+    renderCategoryFilters();
+    renderProducts();
+    renderCart();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", init);

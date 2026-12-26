@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   --ink: #0b0b0b;
   --ink-soft: #111111;
@@ -29,6 +27,7 @@ body {
 }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 a { color: inherit; text-decoration: none; }
 ::selection { color: var(--ink); background: var(--gold-light); }
 
@@ -42,21 +41,7 @@ a { color: inherit; text-decoration: none; }
   mix-blend-mode: screen;
 }
 .container-shell { width: min(100% - 2rem, 1180px); margin-inline: auto; }
-.top-banner {
-  min-height: 30px;
-  padding: 7px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-bottom: 1px solid rgba(212, 175, 55, .12);
-  color: #8e897d;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  text-align: center;
-}
+.top-banner { min-height: 30px; padding: 7px 16px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid rgba(212, 175, 55, .12); color: #a7a093; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
 .top-banner__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 .site-header { position: relative; z-index: 2; border-bottom: 1px solid rgba(255,255,255,.05); }
 .nav-shell { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -135,10 +120,10 @@ h2 { margin-bottom: 0; color: var(--cream); font-family: var(--serif); font-size
 .product-card__brand { margin-bottom: 4px; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
 .product-card h3 { max-width: 210px; margin-bottom: 12px; color: var(--cream); font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -.03em; line-height: .92; }
 .occasion-badge { flex: 0 0 auto; padding: 5px 7px; border: 1px solid rgba(212,175,55,.3); color: #b7a675; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
-.notes-label { display: block; margin-bottom: 5px; color: #6c675e; font-size: 8px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.notes-label { display: block; margin-bottom: 5px; color: #9c9589; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
 .product-card__notes { min-height: 37px; margin-bottom: 17px; color: #9b968a; font-size: 10px; line-height: 1.6; }
-.product-card__footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); }
-.price-label { display: block; margin-bottom: 3px; color: #6c675e; font-size: 8px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.product-card__footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); }
+.price-label { display: block; margin-bottom: 3px; color: #9c9589; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .price { color: var(--gold-light); font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .add-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 11px; border: 1px solid var(--gold); background: transparent; color: var(--gold-light); cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .add-button:hover, .add-button:focus-visible { background: var(--gold); color: #16120a; transform: translateY(-2px); }
@@ -197,7 +182,7 @@ h2 { margin-bottom: 0; color: var(--cream); font-family: var(--serif); font-size
 .whatsapp-button:hover:not(:disabled), .whatsapp-button:focus-visible:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
 .whatsapp-button:disabled { cursor: not-allowed; opacity: .4; }
 .whatsapp-button svg { width: 17px; height: 17px; }
-.cart-footnote { margin: 9px 0 0; color: #6f6a61; font-size: 9px; text-align: center; }
+.cart-footnote { margin: 9px 0 0; color: #9c9589; font-size: 10px; text-align: center; }
 .toast { position: fixed; z-index: 60; right: 16px; bottom: 92px; max-width: calc(100% - 32px); padding: 11px 14px; border: 1px solid rgba(212,175,55,.55); background: #1d1b16; color: var(--gold-light); font-size: 10px; font-weight: 800; letter-spacing: .06em; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -288,3 +273,17 @@ h2 { margin-bottom: 0; color: var(--cream); font-family: var(--serif); font-size
 
 /* Evita que el resplandor del hero ensanche la página en celular */
 main { overflow-x: clip; }
+
+/* Selector de variantes por presentación en tarjeta */
+.variant-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.variant-chip { padding: 6px 9px; border: 1px solid rgba(255, 255, 255, .12); background: transparent; color: #8d887e; cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.variant-chip:hover, .variant-chip:focus-visible { border-color: var(--gold-muted); color: var(--gold-light); }
+.variant-chip.is-active { border-color: var(--gold); background: rgba(212, 175, 55, .13); color: var(--gold-light); }
+.variant-chip.is-unavailable { opacity: .48; text-decoration: line-through; }
+.price--unavailable { font-size: 16px; color: #777268; }
+.add-button:disabled { border-color: rgba(255, 255, 255, .16); color: #777268; cursor: not-allowed; opacity: .65; transform: none; }
+.add-button:disabled:hover, .add-button:disabled:focus-visible { background: transparent; color: #777268; transform: none; }
+
+/* Estado de carga y aviso de respaldo para Google Sheets */
+.catalog-status, .catalog-notice { grid-column: 1 / -1; padding: 14px 16px; border: 1px solid rgba(212, 175, 55, .25); background: rgba(22, 22, 22, .75); color: #b7afa1; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+.catalog-notice { border-style: dashed; color: var(--gold-light); }
