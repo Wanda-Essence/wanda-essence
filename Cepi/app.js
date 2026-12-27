@@ -57,8 +57,7 @@ const FALLBACK_PERFUMES = [
     number: "03",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 105000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
-      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
     ]
   },
   {
@@ -71,8 +70,7 @@ const FALLBACK_PERFUMES = [
     number: "04",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 48000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
-      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
     ]
   },
   {
@@ -85,8 +83,7 @@ const FALLBACK_PERFUMES = [
     number: "05",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 46000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
-      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
     ]
   },
   {
@@ -99,8 +96,7 @@ const FALLBACK_PERFUMES = [
     number: "06",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 58000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
-      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
     ]
   }
 ];
@@ -278,13 +274,17 @@ function mapSheetRowsToProducts(rows) {
     if (!active) continue;
 
     const name = record.nombre || record.name || "";
-    const id = slugify(record.id || name);
-    if (!id || !name || seenIds.has(id)) continue;
+    const baseId = slugify(record.id || name);
+    if (!baseId || !name) continue;
+    let id = baseId;
+    if (seenIds.has(id)) {
+      if (record.id) continue;
+      id = `${baseId}-${i}`;
+    }
     seenIds.add(id);
 
     const originalPrice = parseSheetPrice(record.precio_original);
     const decant10Price = parseSheetPrice(record.precio_decant_10ml);
-    const decant20Price = parseSheetPrice(record.precio_decant_20ml);
 
     const variants = [
       {
