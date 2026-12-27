@@ -764,6 +764,11 @@ function renderProductModal() {
   const categoryHtml = product.category ? `<span class="product-modal__tag">${escapeHtml(product.category)}</span>` : "";
   const notesHtml = product.notes ? `<p class="product-modal__notes">${escapeHtml(product.notes)}</p>` : "";
 
+  const cartCount = getCartCount();
+  const viewCartHtml = cartCount > 0
+    ? `<button class="secondary-button" type="button" data-action="view-cart">Ver carrito (${cartCount})</button>`
+    : "";
+
   elements.productModal.innerHTML = `
     <div class="product-modal__dialog">
       <button class="product-modal__close" type="button" data-action="close-modal" aria-label="Cerrar ficha">&times;</button>
@@ -781,6 +786,7 @@ function renderProductModal() {
               <strong class="price${available ? "" : " price--unavailable"}">${priceText}</strong>
             </div>
             <button class="add-button" type="button" data-action="add" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(selectedVariant?.id || "")}" ${available ? "" : "disabled"}>Agregar</button>
+            ${viewCartHtml}
           </div>
         </div>
       </div>
@@ -860,8 +866,11 @@ function init() {
     else if (action === "toggle-zoom") {
       state.modalZoom = !state.modalZoom;
       renderProductModal();
-    } else if (action === "select-variant") {
-      queueMicrotask(renderProductModal);
+    } else if (action === "select-variant" || action === "add") {
+      setTimeout(renderProductModal, 0);
+    } else if (action === "view-cart") {
+      closeProductModal();
+      setCartOpen(true);
     }
   });
 
