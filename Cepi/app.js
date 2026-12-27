@@ -110,6 +110,8 @@ const state = {
   selectedVariants: new Map(),
   cart: new Map(),
   cartOpen: false,
+  modalProductId: null,
+  modalZoom: false,
   customerName: "",
   delivery: "Retiro",
   toastTimer: null
@@ -481,7 +483,7 @@ function renderProductCard(product) {
 
   return `
     <article class="product-card">
-      <div class="product-card__art" role="img" aria-label="${artLabel}">
+      <div class="product-card__art" role="img" aria-label="${artLabel}" data-action="open-modal" data-product-id="${escapeHtml(product.id)}">
         <div class="product-art__backdrop"></div>
         ${photo}
         <span class="product-art__brand">Wanda Essence</span>
@@ -493,7 +495,7 @@ function renderProductCard(product) {
         <div class="product-card__topline">
           <div>
             <p class="product-card__brand">${escapedBrand}</p>
-            <h3>${escapedName}</h3>
+            <h3 data-action="open-modal" data-product-id="${escapeHtml(product.id)}">${escapedName}</h3>
           </div>
           <span class="occasion-badge">${escapedOccasion}</span>
         </div>
@@ -715,6 +717,77 @@ function handleActionClick(event) {
   if (action === "clear-search") clearSearch();
 }
 
+function openProductModal(productId) {
+  if (!elements.productModal) return;
+  state.modalProductId = productId;
+  state.modalZoom = false;
+  renderProductModal();
+  elements.productModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+  if (!elements.productModal || elements.productModal.hidden) return;
+  state.modalProductId = null;
+  state.modalZoom = false;
+  elements.productModal.hidden = true;
+  elements.productModal.innerHTML = "";
+  document.body.style.overflow = "";
+}
+
+function renderProductModal() {
+  if (!elements.productModal || !state.modalProductId) return;
+  const product = state.products.find((item) => item.id === state.modalProductId);
+  if (!product) {
+    closeProductModal();
+    return;
+  }
+
+  const selectedVariant = getSelectedVariant(product);
+  const available = isVariantAvailable(selectedVariant);
+  const priceText = available ? formatPrice(selectedVariant.price) : "No disponible";
+  const visibleVariants = product.variants.filter(
+    (variant) => ALLOWED_VARIANT_IDS.has(variant.id) && isVariantAvailable(variant)
+  );
+  const variantButtons = visibleVariants.length > 1
+    ? visibleVariants
+      .map((variant) => {
+        const isSelected = selectedVariant && variant.id === selectedVariant.id;
+        return `<button class="variant-chip${isSelected ? " is-active" : ""}" type="button" data-action="select-variant" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(variant.id)}" aria-pressed="${String(isSelected)}">${escapeHtml(variant.shortLabel || variant.label)}</button>`;
+      })
+      .join("")
+    : "";
+
+  const mediaHtml = product.image
+    ? `<div class="product-modal__media${state.modalZoom ? " is-zoomed" : ""}" data-action="toggle-zoom" title="Tocá para ampliar"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)} de ${escapeHtml(product.brand)}" onerror="this.parentElement.remove()" /></div>`
+    : "";
+  const categoryHtml = product.category ? `<span class="product-modal__tag">${escapeHtml(product.category)}</span>` : "";
+  const notesHtml = product.notes ? `<p class="product-modal__notes">${escapeHtml(product.notes)}</p>` : "";
+
+  elements.productModal.innerHTML = `
+    <div class="product-modal__dialog">
+      <button class="product-modal__close" type="button" data-action="close-modal" aria-label="Cerrar ficha">&times;</button>
+      <div class="product-modal__content">
+        ${mediaHtml}
+        <div class="product-modal__info">
+          <p class="product-card__brand">${escapeHtml(product.brand)}</p>
+          <h2 id="product-modal-title" class="product-modal__title">${escapeHtml(product.name)}</h2>
+          ${categoryHtml ? `<div class="product-modal__meta">${categoryHtml}</div>` : ""}
+          ${notesHtml}
+          ${variantButtons ? `<div class="variant-selector">${variantButtons}</div>` : ""}
+          <div class="product-modal__footer">
+            <div>
+              <span class="price-label">${selectedVariant ? escapeHtml(selectedVariant.label) : "Precio"}</span>
+              <strong class="price${available ? "" : " price--unavailable"}">${priceText}</strong>
+            </div>
+            <button class="add-button" type="button" data-action="add" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(selectedVariant?.id || "")}" ${available ? "" : "disabled"}>Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function init() {
   elements.productsGrid = document.querySelector("#products-grid");
   elements.emptyState = document.querySelector("#empty-state");
@@ -734,6 +807,7 @@ function init() {
   elements.customerName = document.querySelector("#customer-name");
   elements.deliveryInputs = document.querySelectorAll('input[name="delivery"]');
   elements.clearCartButton = document.querySelector("#clear-cart");
+  elements.productModal = document.querySelector("#product-modal");
   elements.toast = document.querySelector("#toast");
 
   if (!MOSTRAR_BANNER) document.querySelector(".top-banner")?.remove();
@@ -774,6 +848,30 @@ function init() {
     renderProducts();
   });
 
+  elements.productModal?.addEventListener("click", (event) => {
+    if (event.target === elements.productModal) {
+      closeProductModal();
+      return;
+    }
+    const actionEl = event.target.closest("[data-action]");
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    if (action === "close-modal") closeProductModal();
+    else if (action === "toggle-zoom") {
+      state.modalZoom = !state.modalZoom;
+      renderProductModal();
+    } else if (action === "select-variant") {
+      queueMicrotask(renderProductModal);
+    }
+  });
+
+  elements.productsGrid.addEventListener("click", (event) => {
+    const openEl = event.target.closest('[data-action="open-modal"]');
+    if (openEl && !event.target.closest("button")) {
+      openProductModal(openEl.dataset.productId);
+    }
+  });
+
   document.addEventListener("click", handleActionClick);
   elements.cartToggle.addEventListener("click", () => setCartOpen(!state.cartOpen));
   elements.whatsappButton.addEventListener("click", sendWhatsAppOrder);
@@ -797,6 +895,10 @@ function init() {
         event.preventDefault();
         first.focus();
       }
+    }
+    if (event.key === "Escape") {
+      if (elements.productModal && !elements.productModal.hidden) closeProductModal();
+      else setCartOpen(false);
     }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
