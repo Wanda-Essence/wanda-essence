@@ -144,7 +144,7 @@ h2 { margin-bottom: 0; color: var(--cream); font-family: var(--serif); font-size
 .product-card h3 { max-width: 210px; margin-bottom: 12px; color: var(--cream); font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -.03em; line-height: .92; }
 .occasion-badge { flex: 0 0 auto; padding: 5px 7px; border: 1px solid var(--line); background: var(--ink); color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
 .notes-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.product-card__notes { min-height: 37px; margin-bottom: 17px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.product-card__notes { min-height: 32px; margin-bottom: 17px; color: var(--muted); font-size: 10px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .product-card__footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid var(--line); }
 .price-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .price { color: var(--carbon); font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
@@ -378,7 +378,7 @@ main { overflow-x: clip; }
 .product-modal__meta { display: flex; flex-wrap: wrap; gap: 8px; }
 .product-modal__tag { padding: 4px 8px; border: 1px solid var(--line); background: var(--ink); color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .product-modal__title { color: var(--cream); font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: .96; margin: 0; }
-.product-modal__notes { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+.product-modal__notes { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; white-space: pre-line; }
 .product-modal__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 @media (min-width: 640px) {
   .product-modal__content { grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; padding: 24px; }
