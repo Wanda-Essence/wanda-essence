@@ -10,7 +10,7 @@ const SHEETS_TIMEOUT_MS = 8000;
 
 const STORAGE_KEY = "wanda-essence-pedido-v2";
 const CART_KEY_SEPARATOR = "::";
-const ALLOWED_VARIANT_IDS = new Set(["original", "decant-10ml"]);
+const ALLOWED_VARIANT_IDS = new Set(["original", "decant-10ml", "decant-20ml"]);
 const VALID_CATEGORIES = [
   "Femeninos",
   "Masculinos",
@@ -31,7 +31,8 @@ const FALLBACK_PERFUMES = [
     number: "01",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 44000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   },
   {
@@ -44,7 +45,8 @@ const FALLBACK_PERFUMES = [
     number: "02",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 44000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   },
   {
@@ -57,7 +59,8 @@ const FALLBACK_PERFUMES = [
     number: "03",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 105000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   },
   {
@@ -70,7 +73,8 @@ const FALLBACK_PERFUMES = [
     number: "04",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 48000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   },
   {
@@ -83,7 +87,8 @@ const FALLBACK_PERFUMES = [
     number: "05",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 46000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   },
   {
@@ -96,7 +101,8 @@ const FALLBACK_PERFUMES = [
     number: "06",
     variants: [
       { id: "original", label: "Original", shortLabel: "Original", price: 58000, available: true },
-      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false }
+      { id: "decant-10ml", label: "Decant 10 ml", shortLabel: "10 ml", price: null, available: false },
+      { id: "decant-20ml", label: "Decant 20 ml", shortLabel: "20 ml", price: null, available: false }
     ]
   }
 ];
@@ -287,6 +293,7 @@ function mapSheetRowsToProducts(rows) {
 
     const originalPrice = parseSheetPrice(record.precio_original);
     const decant10Price = parseSheetPrice(record.precio_decant_10ml);
+    const decant20Price = parseSheetPrice(record.precio_decant_20ml);
 
     const variants = [
       {
@@ -302,6 +309,13 @@ function mapSheetRowsToProducts(rows) {
         shortLabel: "10 ml",
         price: decant10Price,
         available: decant10Price !== null && parseSheetBoolean(record.disponible_decant_10ml, true)
+      },
+      {
+        id: "decant-20ml",
+        label: "Decant 20 ml",
+        shortLabel: "20 ml",
+        price: decant20Price,
+        available: decant20Price !== null && parseSheetBoolean(record.disponible_decant_20ml, true)
       }
     ];
 
@@ -452,7 +466,8 @@ function renderProductCard(product) {
   const escapedBrand = escapeHtml(product.brand);
   const escapedNotes = escapeHtml(product.notes);
   const escapedOccasion = escapeHtml(product.occasion);
-  const selectedVariant = getSelectedVariant(product);
+  // La vista general muestra solo el original; los decants se ven en la ficha.
+  const selectedVariant = getProductVariant(product, "original");
   const available = isVariantAvailable(selectedVariant);
   const cartKey = selectedVariant ? getCartKey(product.id, selectedVariant.id) : "";
   const quantity = cartKey ? state.cart.get(cartKey) || 0 : 0;
@@ -464,16 +479,6 @@ function renderProductCard(product) {
       : "Agregar al pedido";
   const priceText = available ? formatPrice(selectedVariant.price) : "No disponible";
   const priceClass = available ? "price" : "price price--unavailable";
-  const visibleVariants = (product.variants || []).filter(
-    (variant) => ALLOWED_VARIANT_IDS.has(variant.id) && isVariantAvailable(variant)
-  );
-  const variantButtons = visibleVariants
-    .map((variant) => {
-      const isSelected = selectedVariant && variant.id === selectedVariant.id;
-      const activeClass = isSelected ? " is-active" : "";
-      return `<button class="variant-chip${activeClass}" type="button" data-action="select-variant" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(variant.id)}" aria-pressed="${String(isSelected)}" title="${escapeHtml(variant.label)} · ${formatPrice(variant.price)}">${escapeHtml(variant.shortLabel || variant.label)}</button>`;
-    })
-    .join("");
   const photo = product.image
     ? `<img class="product-card__photo" src="${escapeHtml(product.image)}" alt="${escapedName} de ${escapedBrand}" loading="lazy" onerror="this.remove()" />`
     : "";
@@ -501,9 +506,6 @@ function renderProductCard(product) {
         </div>
         <span class="notes-label">Notas olfativas</span>
         <p class="product-card__notes">${escapedNotes}</p>
-        <div class="variant-selector" role="group" aria-label="Presentaciones de ${escapedName}">
-          ${variantButtons}
-        </div>
         <div class="product-card__footer">
           <div>
             <span class="price-label">${selectedVariant ? escapeHtml(selectedVariant.label) : "Precio"}</span>
@@ -721,6 +723,7 @@ function openProductModal(productId) {
   if (!elements.productModal) return;
   state.modalProductId = productId;
   state.modalZoom = false;
+  state.selectedVariants.delete(productId);
   renderProductModal();
   elements.productModal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -746,17 +749,16 @@ function renderProductModal() {
   const selectedVariant = getSelectedVariant(product);
   const available = isVariantAvailable(selectedVariant);
   const priceText = available ? formatPrice(selectedVariant.price) : "No disponible";
-  const visibleVariants = product.variants.filter(
-    (variant) => ALLOWED_VARIANT_IDS.has(variant.id) && isVariantAvailable(variant)
-  );
-  const variantButtons = visibleVariants.length > 1
-    ? visibleVariants
-      .map((variant) => {
-        const isSelected = selectedVariant && variant.id === selectedVariant.id;
-        return `<button class="variant-chip${isSelected ? " is-active" : ""}" type="button" data-action="select-variant" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(variant.id)}" aria-pressed="${String(isSelected)}">${escapeHtml(variant.shortLabel || variant.label)}</button>`;
-      })
-      .join("")
-    : "";
+  const variantButtons = product.variants
+    .filter((variant) => ALLOWED_VARIANT_IDS.has(variant.id))
+    .map((variant) => {
+      const inStock = isVariantAvailable(variant);
+      const isSelected = inStock && selectedVariant && variant.id === selectedVariant.id;
+      const stateClass = isSelected ? " is-active" : inStock ? "" : " is-unavailable";
+      const detail = inStock ? formatPrice(variant.price) : "No disponible";
+      return `<button class="variant-chip${stateClass}" type="button" data-action="select-variant" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(variant.id)}" aria-pressed="${String(Boolean(isSelected))}" ${inStock ? "" : "disabled"}>${escapeHtml(variant.shortLabel || variant.label)} · ${detail}</button>`;
+    })
+    .join("");
 
   const mediaHtml = product.image
     ? `<div class="product-modal__media${state.modalZoom ? " is-zoomed" : ""}" data-action="toggle-zoom" title="Tocá para ampliar"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)} de ${escapeHtml(product.brand)}" onerror="this.parentElement.remove()" /></div>`
