@@ -263,6 +263,28 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
+function normalizeCategory(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "Unisex";
+  const normalized = normalizeText(raw).replace(/\s+/g, " ");
+  const map = {
+    "femenino": "Femeninos",
+    "femeninos": "Femeninos",
+    "masculino": "Masculinos",
+    "masculinos": "Masculinos",
+    "unisex": "Unisex",
+    "infantil": "Infantiles",
+    "infantiles": "Infantiles",
+    "cuidado personal": "Cuidado personal",
+    "aromatizante de ambiente": "Aromatizantes de ambiente",
+    "aromatizantes de ambiente": "Aromatizantes de ambiente",
+    "aromatizante de ambientes": "Aromatizantes de ambiente",
+    "aromatizantes de ambientes": "Aromatizantes de ambiente",
+    "perfumes de ambientes": "Aromatizantes de ambiente"
+  };
+  return map[normalized] || raw;
+}
+
 function mapSheetRowsToProducts(rows) {
   if (!Array.isArray(rows) || rows.length < 2) return [];
   const headers = rows[0].map((header) => normalizeText(String(header || "").trim()).replace(/\s+/g, "_"));
@@ -323,7 +345,7 @@ function mapSheetRowsToProducts(rows) {
       id,
       name,
       brand: record.marca || record.brand || "Wanda Essence",
-      category: record.categoria || record.category || "Unisex",
+      category: normalizeCategory(record.categoria || record.category),
       notes: record.descripcion || record.notas || record.notes || "",
       occasion: record.ocasion || record.occasion || "Esencia seleccionada",
       image: sanitizeImageUrl(record.imagen || record.image || ""),
