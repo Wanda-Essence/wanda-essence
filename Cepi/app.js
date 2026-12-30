@@ -771,6 +771,9 @@ function renderProductModal() {
     ? `<button class="secondary-button" type="button" data-action="view-cart">Ver carrito (${cartCount})</button>`
     : "";
 
+  const prevDialog = elements.productModal.querySelector(".product-modal__dialog");
+  const prevScrollTop = prevDialog ? prevDialog.scrollTop : 0;
+
   elements.productModal.innerHTML = `
     <div class="product-modal__dialog">
       <button class="product-modal__close" type="button" data-action="close-modal" aria-label="Cerrar ficha">&times;</button>
@@ -794,6 +797,9 @@ function renderProductModal() {
       </div>
     </div>
   `;
+
+  const nextDialog = elements.productModal.querySelector(".product-modal__dialog");
+  if (nextDialog && prevScrollTop > 0) nextDialog.scrollTop = prevScrollTop;
 }
 
 function init() {
