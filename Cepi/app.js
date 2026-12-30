@@ -17,7 +17,7 @@ const VALID_CATEGORIES = [
   "Unisex",
   "Infantiles",
   "Cuidado personal",
-  "Perfumes de ambientes"
+  "Aromatizantes de ambiente"
 ];
 
 const FALLBACK_PERFUMES = [
