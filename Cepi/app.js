@@ -784,16 +784,16 @@ function renderProductModal() {
           <h2 id="product-modal-title" class="product-modal__title">${escapeHtml(product.name)}</h2>
           ${categoryHtml ? `<div class="product-modal__meta">${categoryHtml}</div>` : ""}
           ${notesHtml}
-          ${variantButtons ? `<div class="variant-selector">${variantButtons}</div>` : ""}
-          <div class="product-modal__footer">
-            <div>
-              <span class="price-label">${selectedVariant ? escapeHtml(selectedVariant.label) : "Precio"}</span>
-              <strong class="price${available ? "" : " price--unavailable"}">${priceText}</strong>
-            </div>
-            <button class="add-button" type="button" data-action="add" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(selectedVariant?.id || "")}" ${available ? "" : "disabled"}>Agregar</button>
-            ${viewCartHtml}
-          </div>
         </div>
+      </div>
+      <div class="product-modal__footer">
+        ${variantButtons ? `<div class="variant-selector">${variantButtons}</div>` : ""}
+        <div>
+          <span class="price-label">${selectedVariant ? escapeHtml(selectedVariant.label) : "Precio"}</span>
+          <strong class="price${available ? "" : " price--unavailable"}">${priceText}</strong>
+        </div>
+        <button class="add-button" type="button" data-action="add" data-product-id="${escapeHtml(product.id)}" data-variant-id="${escapeHtml(selectedVariant?.id || "")}" ${available ? "" : "disabled"}>Agregar</button>
+        ${viewCartHtml}
       </div>
     </div>
   `;
